@@ -11,6 +11,13 @@ export const metadata = {
   title: "الظهير للمحاماة والاستشارات القانونية",
   description:
     "الموقع الرسمي لشركة الظهير للمحاماة والاستشارات القانونية.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=dzahier", sizes: "any" },
+      { url: "/icon.png?v=dzahier", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png?v=dzahier", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }) {
