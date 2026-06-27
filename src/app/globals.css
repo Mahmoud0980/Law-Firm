@@ -2,25 +2,126 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #171512;
+  --font-arabic: var(--font-cairo), Tahoma, Arial, "Segoe UI", sans-serif;
+  --scrollbar-track: #11100e;
+  --scrollbar-thumb: #d2ae5f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-arabic);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+html {
+  background: var(--background);
+  scroll-padding-top: 112px;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-arabic);
+}
+
+body.site-loading {
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+iframe {
+  color-scheme: light;
+}
+
+::selection {
+  background: #d2ae5f;
+  color: #11100e;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f0d990, #a77b2e);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.section-jump .section-reveal {
+  transition-duration: 650ms;
+}
+
+body.section-jump::before {
+  animation: section-progress 850ms ease both;
+  background: linear-gradient(90deg, transparent, #d2ae5f, #f0d990);
+  content: "";
+  height: 3px;
+  inset: 0 auto auto 0;
+  position: fixed;
+  transform-origin: left;
+  width: 100%;
+  z-index: 95;
+}
+
+@keyframes section-progress {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .section-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
